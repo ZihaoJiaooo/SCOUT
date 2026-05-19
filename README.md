@@ -43,7 +43,7 @@ Demo versions of the training data (desensitized and truncated) are provided as 
 - `ScoringModel/train_desensitized_filled.csv`
 - `TruncationModel/train_desensitized.csv`
 
-> **Note:** These CSV files are intended solely to **demonstrate the expected data schema and format**. Due to desensitization and truncation, certain inter-sample dependencies (e.g., competitive hotel relationships) have been disrupted. As a result, the demo data **cannot** be used to directly run the training pipeline. Please construct your own training data following the same schema to adapt the models to your specific use case.
+> **Note:** As the original training data involves proprietary business data, we have applied **key-field desensitization** and **volume reduction** (i.e., only a subset of the full dataset is provided). These CSV files are intended solely to **demonstrate the expected data schema and format**. Due to desensitization and reduction, certain inter-sample dependencies (e.g., competitive hotel relationships) have been disrupted. As a result, the demo data **cannot** be used to directly run the training pipeline. Please construct your own training data following the same schema to adapt the models to your specific use case.
 
 ## Usage
 
