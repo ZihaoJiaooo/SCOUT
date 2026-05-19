@@ -1,13 +1,13 @@
 # SCOUT
 
-**SCOUT** (Selection Core Output from Unified Two-stage framework) presents the core implementation of our two-stage hotel selection framework.
+**SCOUT** presents the core implementation of our two-stage hotel selection framework.
 
 ## Overview
 
 This repository contains the core code for the two subsidiary models under our **two-stage framework**:
 
 - **Scoring Model** — Evaluates and scores candidate hotels based on multi-dimensional features (static features, convolutional temporal features, and sequential features) with a pairwise learning-to-rank approach.
-- **Truncation Model** — Determines the optimal cutoff point in the ranked candidate list using an attention-based truncation mechanism (AttnCut).
+- **Truncation Model** — Determines the optimal cutoff point in the ranked candidate list using an attention-based truncation mechanism.
 
 ## Repository Structure
 
@@ -38,14 +38,14 @@ This repository contains the core code for the two subsidiary models under our *
 
 ## Training Data
 
-Demo versions of the training data (desensitized) are provided as CSV files in each model's directory:
+Demo versions of the training data (desensitized and truncated) are provided as CSV files in each model's directory:
 
 - `ScoringModel/train_desensitized_filled.csv`
 - `TruncationModel/train_desensitized.csv`
 
-These files serve as references for the expected data format. You can construct your own training data following the same schema to adapt the models to your specific use case.
+> **Note:** These CSV files are intended solely to **demonstrate the expected data schema and format**. Due to desensitization and truncation, certain inter-sample dependencies (e.g., competitive hotel relationships) have been disrupted. As a result, the demo data **cannot** be used to directly run the training pipeline. Please construct your own training data following the same schema to adapt the models to your specific use case.
 
-## Quick Start
+## Usage
 
 Each model can be executed via its `run.py` entry point:
 
@@ -58,6 +58,8 @@ python run.py --tables <input_table_path> --outputs <output_table_path>
 cd TruncationModel
 python run.py --tables <input_table_path> --outputs <output_table_path>
 ```
+
+Please prepare your own training data according to the schema shown in the demo CSV files before running the pipeline.
 
 ## Requirements
 
